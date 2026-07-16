@@ -1,0 +1,47 @@
+[
+  {
+    "kpi_name": "Total Sales",
+    "description": "Calculates the sum of total revenue generated from sales transactions.",
+    "dax_formula": "Total Sales = SUM(Sales[Revenue])"
+  },
+  {
+    "kpi_name": "Total Cost",
+    "description": "Calculates the sum of all costs associated with sales.",
+    "dax_formula": "Total Cost = SUM(Sales[Cost])"
+  },
+  {
+    "kpi_name": "Gross Profit",
+    "description": "Calculates sales revenue minus cost of goods sold.",
+    "dax_formula": "Gross Profit = [Total Sales] - [Total Cost]"
+  },
+  {
+    "kpi_name": "Gross Profit Margin",
+    "description": "Expresses gross profit as a percentage of total sales.",
+    "dax_formula": "Gross Profit Margin = DIVIDE([Gross Profit], [Total Sales], 0)"
+  },
+  {
+    "kpi_name": "Sales YoY Growth",
+    "description": "Compares current period sales to the same period in the prior year.",
+    "dax_formula": "Sales YoY Growth = VAR CurrentSales = [Total Sales] VAR PriorSales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date])) RETURN DIVIDE(CurrentSales - PriorSales, PriorSales, 0)"
+  },
+  {
+    "kpi_name": "Total Orders",
+    "description": "Count of unique transactions or orders made.",
+    "dax_formula": "Total Orders = DISTINCTCOUNT(Sales[OrderID])"
+  },
+  {
+    "kpi_name": "Average Order Value (AOV)",
+    "description": "The average amount of money spent per transaction.",
+    "dax_formula": "Average Order Value (AOV) = DIVIDE([Total Sales], [Total Orders], 0)"
+  },
+  {
+    "kpi_name": "Customer Retention Rate",
+    "description": "Percentage of active customers retained over the total customer base.",
+    "dax_formula": "Customer Retention Rate = DIVIDE(COUNTROWS(FILTER(Customers, Customers[IsRetained] = 1)), COUNTROWS(Customers), 0)"
+  },
+  {
+    "kpi_name": "Active Users",
+    "description": "Counts the number of distinct active users or buyers in the system.",
+    "dax_formula": "Active Users = DISTINCTCOUNT(Users[UserID])"
+  }
+]

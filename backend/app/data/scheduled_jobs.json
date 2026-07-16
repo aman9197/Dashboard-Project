@@ -1,0 +1,8 @@
+[
+  {
+    "connection_link": "postgresql://test",
+    "cron": "0 0 * * *",
+    "emails": "test@test.com",
+    "report_name": "Test report"
+  }
+]

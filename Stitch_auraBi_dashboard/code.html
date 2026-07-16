@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraBI | AI-Powered Data Synthesis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .pulse-cyan {
+            box-shadow: 0 0 0 0 rgba(76, 215, 246, 0.4);
+            animation: pulse-cyan 2s infinite;
+        }
+        @keyframes pulse-cyan {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 215, 246, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(76, 215, 246, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 215, 246, 0); }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#c0c1ff",
+                        "secondary": "#d0bcff",
+                        "tertiary": "#4cd7f6",
+                        "background": "#0b1326",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "surface-container-low": "#131b2e",
+                        "surface-variant": "#2d3449",
+                        "on-surface": "#dae2fd",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary-container": "#8083ff",
+                        "secondary-container": "#571bc1",
+                        "outline": "#908fa0"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "base": "8px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-container-padding h-16 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-md">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-primary">AuraBI</span>
+<div class="h-4 w-[1px] bg-white/10 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest">System Live</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="monitor_heart">monitor_heart</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="settings">settings</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary-container rounded-lg font-bold text-body-sm hover:scale-95 transition-transform">
+<img alt="Microsoft" class="w-4 h-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJRbF2hQulZ_G3azexldmUH8x6JlwUc5fgYW-gwjavxHfeAEa7nQMB2lMGZ5_dE3fJNCCGiAtiDfF_QHPXEyOw4uOehh5Bi4Cj9u_CnbK85J6aEgzyHe2HmiH9LHJOsh4b-uRen-yid_eSsaQ2yVSI_UxgzmQn3sHV9LI9ZSm25H997bHmPq2EnJES-gX67YDL0XWoFqzBzSVo9YD09873D8rwjngM079s451wFRdhOQN3CAeQY6h0"/>
+                Sign In with Microsoft
+            </button>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Configuration Pane -->
+<aside class="w-80 bg-surface-container/60 backdrop-blur-xl border-r border-white/10 flex flex-col transition-all duration-300 relative group" id="sidebar">
+<div class="p-6 flex flex-col h-full overflow-y-auto">
+<div class="flex items-center justify-between mb-8">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary leading-tight">Data Engine</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">AI-Powered Synthesis</span>
+</div>
+</div>
+<!-- Mode Toggle -->
+<div class="bg-surface-container-low p-1 rounded-xl flex mb-8">
+<button class="flex-1 py-2 text-label-md font-label-md rounded-lg bg-secondary-container/30 text-secondary border border-secondary/20 transition-all" id="btn-automated">Daily Pipeline</button>
+<button class="flex-1 py-2 text-label-md font-label-md text-on-surface-variant hover:bg-surface-variant/40 transition-all" id="btn-manual">Ad-hoc Ingestion</button>
+</div>
+<!-- Automated Pipeline View -->
+<div class="space-y-6" id="view-automated">
+<div>
+<label class="text-label-md text-on-surface-variant mb-2 block uppercase tracking-wider">Database Connection</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg text-body-sm p-3 focus:ring-1 focus:ring-tertiary placeholder:text-on-surface-variant/30" placeholder="postgresql://user:pass@host:5432/db" type="text"/>
+</div>
+<div>
+<label class="text-label-md text-on-surface-variant mb-2 block uppercase tracking-wider">Schedule (Cron)</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-lowest border-none rounded-lg text-body-sm p-3 focus:ring-1 focus:ring-tertiary" type="text" value="0 0 * * *"/>
+<button class="material-symbols-outlined p-3 bg-surface-variant/40 rounded-lg text-on-surface-variant" data-icon="schedule">schedule</button>
+</div>
+</div>
+<div>
+<label class="text-label-md text-on-surface-variant mb-2 block uppercase tracking-wider">Email Distribution</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg text-body-sm p-3 focus:ring-1 focus:ring-tertiary placeholder:text-on-surface-variant/30" placeholder="exec-reports@aurabi.io, data-team@aurabi.io" rows="3"></textarea>
+</div>
+</div>
+<!-- Manual Ingestion View (Hidden by default) -->
+<div class="hidden space-y-6" id="view-manual">
+<div class="border-2 border-dashed border-white/10 rounded-2xl p-8 text-center hover:border-tertiary/50 transition-colors group cursor-pointer bg-surface-variant/10">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-tertiary transition-colors mb-4 block" data-icon="upload_file">upload_file</span>
+<p class="text-body-sm text-on-surface-variant">Drop .csv, .xlsx or .json files here</p>
+</div>
+<div class="space-y-3">
+<div class="p-3 glass-card rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3 overflow-hidden">
+<span class="material-symbols-outlined text-tertiary" data-icon="description">description</span>
+<div class="truncate">
+<p class="text-body-sm font-medium truncate">Q4_Sales_Raw.csv</p>
+<div class="w-32 h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-tertiary w-[65%]"></div>
+</div>
+</div>
+</div>
+<span class="text-label-md text-tertiary">65%</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-8 border-t border-white/10">
+<button class="w-full py-4 bg-gradient-to-r from-secondary-container to-primary-container text-white font-bold rounded-xl shadow-lg shadow-indigo-500/20 hover:scale-[0.98] active:scale-95 transition-all">
+                        New Analysis
+                    </button>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<button class="flex items-center gap-2 text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span> Help
+                        </button>
+<button class="flex items-center gap-2 text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span> Docs
+                        </button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Central Column: Chat Interface -->
+<section class="w-[450px] flex flex-col bg-background/40 border-r border-white/10 relative">
+<div class="p-6 flex-1 overflow-y-auto space-y-6">
+<!-- AI Message -->
+<div class="flex flex-col gap-2 max-w-[90%]">
+<div class="glass-card p-4 rounded-2xl rounded-tl-none">
+<p class="text-body-md">Hello! I've analyzed your connected PostgreSQL database. I found 12 tables with significant activity in the **sales_records** schema. Would you like to generate a revenue forecast for Q1?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant/60 ml-1">AI Synthesis • 10:42 AM</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col gap-2 items-end max-w-[90%] ml-auto">
+<div class="bg-secondary-container text-white p-4 rounded-2xl rounded-tr-none shadow-md">
+<p class="text-body-md">Yes, please. Group it by region and show me the top 5 performing products per category.</p>
+</div>
+<span class="text-[10px] text-on-surface-variant/60 mr-1">User • 10:43 AM</span>
+</div>
+<!-- AI Typing / Processing -->
+<div class="flex gap-3 items-center text-tertiary/70">
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+</div>
+<span class="text-label-md italic">Synthesizing data model...</span>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-surface-container-low/40 backdrop-blur-md border-t border-white/10">
+<div class="flex flex-wrap gap-2 mb-4">
+<button class="px-3 py-1.5 glass-card rounded-full text-[11px] text-primary border-primary/20 hover:bg-primary/10 transition-colors">Add region slicer</button>
+<button class="px-3 py-1.5 glass-card rounded-full text-[11px] text-primary border-primary/20 hover:bg-primary/10 transition-colors">Filter top 10 products</button>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-highest/60 border-white/10 rounded-2xl p-4 pr-12 text-body-sm focus:ring-2 focus:ring-primary/40 resize-none transition-all placeholder:text-on-surface-variant/40" placeholder="Ask AuraBI to generate a report..." rows="1"></textarea>
+<button class="absolute right-3 top-3 material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="send">send</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Workspace / Power BI Viewport -->
+<section class="flex-1 bg-surface-container-lowest relative overflow-hidden flex flex-col">
+<!-- Canvas Header -->
+<div class="h-14 flex items-center justify-between px-8 bg-surface-container/30 border-b border-white/5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dashboard">dashboard</span>
+<span class="text-body-sm font-semibold">Untitled Synthesis v1.0</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-white/5 rounded-lg text-on-surface-variant transition-colors material-symbols-outlined" data-icon="download">download</button>
+<button class="p-2 hover:bg-white/5 rounded-lg text-on-surface-variant transition-colors material-symbols-outlined" data-icon="share">share</button>
+<button class="px-4 py-1.5 bg-tertiary text-on-tertiary font-bold text-label-md rounded-lg hover:brightness-110 transition-all">Publish to Web</button>
+</div>
+</div>
+<!-- Main Canvas -->
+<div class="flex-1 p-12 flex flex-col items-center justify-center relative">
+<!-- Background Atmospheric Shader (Placeholder) -->
+
+<!-- Empty State / Generating State -->
+<div class="max-w-3xl w-full space-y-12 z-10">
+<div class="text-center">
+<div class="w-24 h-24 bg-surface-variant/30 rounded-full flex items-center justify-center mx-auto mb-6 glass-card pulse-cyan">
+<span class="material-symbols-outlined text-4xl text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-2">Synthesis in Progress</h2>
+<p class="text-body-lg text-on-surface-variant">AuraBI is currently mapping your schema and generating interactive visualizations.</p>
+</div>
+<!-- Skeleton Loader Grid -->
+<div class="grid grid-cols-12 gap-6 h-96">
+<!-- Card 1: Main Chart Shimmer -->
+<div class="col-span-8 glass-card rounded-2xl relative overflow-hidden p-6 flex flex-col gap-4">
+<div class="w-1/3 h-6 bg-white/5 rounded shimmer"></div>
+<div class="flex-1 w-full bg-white/5 rounded shimmer opacity-50"></div>
+</div>
+<!-- Card 2: Stats Shimmer -->
+<div class="col-span-4 space-y-6">
+<div class="h-1/2 glass-card rounded-2xl relative overflow-hidden p-6 flex flex-col gap-4">
+<div class="w-1/2 h-4 bg-white/5 rounded shimmer"></div>
+<div class="w-3/4 h-10 bg-white/5 rounded shimmer"></div>
+</div>
+<div class="h-1/2 glass-card rounded-2xl relative overflow-hidden p-6 flex flex-col gap-4">
+<div class="w-1/2 h-4 bg-white/5 rounded shimmer"></div>
+<div class="w-3/4 h-10 bg-white/5 rounded shimmer"></div>
+</div>
+</div>
+</div>
+<!-- Prompt-Based Empty State Message -->
+<div class="text-center bg-white/5 border border-white/5 p-6 rounded-2xl max-w-lg mx-auto">
+<p class="text-body-sm text-on-surface-variant italic">"Awaiting final region slicer integration... Select a data source in the left pane to begin manual ingestion or continue with the automated pipeline."</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Toggle Logic for Sidebar Views
+        const btnAutomated = document.getElementById('btn-automated');
+        const btnManual = document.getElementById('btn-manual');
+        const viewAutomated = document.getElementById('view-automated');
+        const viewManual = document.getElementById('view-manual');
+
+        btnAutomated.addEventListener('click', () => {
+            btnAutomated.classList.add('bg-secondary-container/30', 'text-secondary', 'border', 'border-secondary/20');
+            btnAutomated.classList.remove('text-on-surface-variant');
+            btnManual.classList.remove('bg-secondary-container/30', 'text-secondary', 'border', 'border-secondary/20');
+            btnManual.classList.add('text-on-surface-variant');
+            viewAutomated.classList.remove('hidden');
+            viewManual.classList.add('hidden');
+        });
+
+        btnManual.addEventListener('click', () => {
+            btnManual.classList.add('bg-secondary-container/30', 'text-secondary', 'border', 'border-secondary/20');
+            btnManual.classList.remove('text-on-surface-variant');
+            btnAutomated.classList.remove('bg-secondary-container/30', 'text-secondary', 'border', 'border-secondary/20');
+            btnAutomated.classList.add('text-on-surface-variant');
+            viewManual.classList.remove('hidden');
+            viewAutomated.classList.add('hidden');
+        });
+
+        // Simple textarea auto-resize
+        const tx = document.getElementsByTagName("textarea");
+        for (let i = 0; i < tx.length; i++) {
+            tx[i].addEventListener("input", OnInput, false);
+        }
+        function OnInput() {
+            this.style.height = 0;
+            this.style.height = (this.scrollHeight) + "px";
+        }
+    </script>
+</body></html>

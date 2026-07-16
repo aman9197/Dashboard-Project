@@ -1,0 +1,54 @@
+# Problem Statement
+
+## AI-Powered Business Intelligence Dashboard Generation Platform
+
+### Background
+
+Modern organizations generate massive amounts of business data from various internal and external systems such as ERP platforms, CRM applications, financial systems, databases, spreadsheets, cloud services, and operational tools. Although this data has immense value, transforming it into meaningful business insights often requires specialized Business Intelligence (BI) expertise and considerable manual effort.
+
+Business stakeholders—including executives, managers, analysts, and clients—frequently need dashboards that visualize key performance indicators (KPIs), trends, comparisons, and operational metrics. However, creating these dashboards using traditional Business Intelligence tools such as Microsoft Power BI is a time-consuming process that typically involves multiple teams, repeated requirement gathering, dashboard development, review cycles, and revisions.
+
+As business requirements evolve, stakeholders often request changes to dashboards, requiring additional development effort and increasing the overall turnaround time. This dependency on BI developers creates delays in decision-making and limits the ability of non-technical users to independently analyze their data.
+
+Additionally, organizations deal with highly confidential business information. Any solution that processes organizational data must ensure enterprise-grade security, strict access control, user authentication, data privacy, and compliance with organizational policies while allowing users to securely access dashboards within their own organizational workspace.
+
+### Problem
+
+There is currently no intelligent platform that enables business users to create professional, interactive Power BI dashboards simply by describing their requirements in natural language.
+
+Users should not be required to possess technical knowledge of Power BI, data modeling, visualization best practices, or report development. Instead, they should be able to provide their business data and describe the type of dashboard they need in plain language, while the system understands the request and produces an enterprise-ready dashboard.
+
+The platform should support an iterative workflow where users can continuously refine and modify dashboards through conversational prompts without having to rebuild reports manually.
+
+The generated dashboards should be available directly within the user's Power BI organizational environment so that they can review, share, and collaborate using their existing Power BI infrastructure and permissions.
+
+### User Journey
+
+The intended user experience is as follows:
+
+1. The user logs into the organization's AI platform.
+2. The platform greets the user with a personalized welcome experience and presents a modern, intuitive user interface.
+3. The user uploads or connects the company's business data.
+4. The user describes the desired dashboard using natural language, specifying the required charts, KPIs, filters, and business metrics.
+5. The platform analyzes the data and interprets the user's requirements to generate a complete Power BI dashboard.
+6. The generated dashboard is made available to the user through their organization's Power BI environment.
+7. The user reviews the dashboard and requests modifications through additional conversational prompts.
+8. The platform updates the dashboard based on the new requirements while preserving previous work.
+9. This conversational cycle continues until the dashboard fully satisfies the user's business needs.
+
+### Key Challenges
+
+The proposed solution should address the following business challenges:
+
+* Reduce the time required to create business dashboards from days or weeks to minutes.
+* Eliminate the dependency on specialized Power BI developers for routine dashboard creation.
+* Enable non-technical business users to create sophisticated dashboards using natural language.
+* Generate dashboards that are visually rich, interactive, and aligned with business requirements.
+* Support continuous conversational refinement without requiring manual redevelopment.
+* Ensure that generated dashboards reside within the user's authorized organizational Power BI workspace.
+* Protect confidential organizational data through secure authentication, authorization, and enterprise-grade security controls.
+* Provide a seamless experience that encourages rapid business decision-making through self-service analytics.
+
+### Expected Outcome
+
+The objective is to build an AI-powered Business Intelligence platform that empowers users to transform raw organizational data into professional Power BI dashboards through simple conversational interactions. The platform should simplify dashboard creation, reduce operational effort, improve accessibility to business intelligence, and enable organizations to securely generate, refine, and consume data-driven insights within their existing Power BI ecosystem.
