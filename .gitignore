@@ -140,5 +140,8 @@ desktop.ini
 
 # Project specific ignores
 backend/.env
+backend/.env.template
+mcp-server/.env
+mcp-server/.env.template
 ScheduledJobs.json
 scheduled_jobs.json
